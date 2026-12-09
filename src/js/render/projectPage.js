@@ -41,7 +41,12 @@ const GUIDE_SECTIONS = [
 
 // Titre échappé où les mots composés (« Royaume-Uni ») ne se coupent pas au trait d'union : la police pixel
 // n'a pas de trait d'union insécable, on garde donc le mot entier sur une ligne.
-const keepCompounds = (text) => escape(text).replace(/\S+-\S+/g, (word) => `<span class="whitespace-nowrap">${word}</span>`);
+// À l'inverse, « click&collect » ou « UX/UI » peuvent passer à la ligne après le « & » ou le « / » (<wbr>) :
+// en police pixel, un mot de plus de 11 caractères ne tient pas sur un écran de 320 px.
+const keepCompounds = (text) =>
+  escape(text)
+    .replace(/\S+-\S+/g, (word) => `<span class="whitespace-nowrap">${word}</span>`)
+    .replace(/(?<=\p{L})(&amp;|\/)(?=\p{L})/gu, '$1<wbr>');
 // Ancre à partir d'un libellé : « Mon rôle » devient « mon-role ».
 const anchor = (label) =>
   label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -107,7 +112,7 @@ function renderSection(section, index, isLast, project) {
   return `
           <section id="${id}" aria-labelledby="${id}-title" class="scroll-mt-8 border-b border-muted/20 py-14 first:pt-0 last:border-b-0">
             <p class="${EYEBROW}">${EYEBROW_LINE}${pad(index + 1)} / ${escape(section.label)}</p>
-            <h2 id="${id}-title" class="mt-5 font-display text-3xl leading-tight sm:text-4xl">${escape(section.title)}</h2>
+            <h2 id="${id}-title" class="mt-5 font-display text-3xl leading-tight wrap-anywhere sm:text-4xl">${keepCompounds(section.title)}</h2>
             ${paragraphs}${steps}${links ? `<p class="mt-8 flex flex-wrap gap-3">${links}</p>` : ''}
           </section>`;
 }
@@ -120,7 +125,7 @@ function renderNeighbour(project, direction, base) {
   const hint = `<span class="hidden tracking-normal normal-case pointer-fine:inline" aria-hidden="true"> · touche <kbd class="rounded border border-muted/40 px-1 font-mono text-ink">${arrow}</kbd></span>`;
   return `<a href="${pageUrl(base, project.slug)}" data-transition="${next ? 'next' : 'previous'}" aria-keyshortcuts="${next ? 'ArrowRight' : 'ArrowLeft'}" class="group flex flex-col gap-2 bg-surface py-10 ${next ? 'sm:items-end sm:pl-8 sm:text-right' : 'sm:pr-8'} ${FOCUS}">
           <span class="font-mono text-xs tracking-widest text-muted uppercase">${next ? `Projet suivant →${hint}` : `← Projet précédent${hint}`}</span>
-          <span class="font-display text-2xl text-ink transition-colors group-hover:text-accent sm:text-3xl">${escape(project.title)}</span>
+          <span class="font-display text-2xl wrap-anywhere text-ink transition-colors group-hover:text-accent sm:text-3xl">${keepCompounds(project.title)}</span>
         </a>`;
 }
 
@@ -159,7 +164,7 @@ export function renderBody(project, projects, base) {
       <header data-enter class="grid gap-10 pt-16 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16">
         <div>
           <p class="${EYEBROW}">${EYEBROW_LINE}Étude de cas / ${escape(study.kicker ?? project.label)}</p>
-          <h1 class="mt-6 font-display text-5xl leading-none tracking-tight text-balance sm:text-6xl lg:text-7xl">${keepCompounds(project.title)}${
+          <h1 class="mt-6 font-display text-5xl leading-none tracking-tight text-balance wrap-anywhere sm:text-6xl lg:text-7xl">${keepCompounds(project.title)}${
             study.titleAccent ? ` <span class="block text-accent italic">${keepCompounds(study.titleAccent)}</span>` : ''
           }</h1>
         </div>
