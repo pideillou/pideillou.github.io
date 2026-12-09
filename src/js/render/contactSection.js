@@ -21,6 +21,13 @@ const VALID =
 const ERROR = 'mt-2 flex gap-2 text-sm text-accent';
 const FOOTER_TITLE = 'font-mono text-xs font-normal tracking-widest text-muted uppercase';
 const FOOTER_LINK = `rounded text-muted transition-colors hover:text-ink ${FOCUS}`;
+// Mention de confidentialité : les mots « mentions légales », où qu'ils soient dans la phrase saisie
+// dans /admin/, deviennent un lien vers la page. Le brouillon du formulaire survit à l'aller-retour.
+const linkLegal = (text) =>
+  escape(text).replace(
+    /mentions légales/i,
+    (words) => `<a href="mentions-legales/" class="rounded text-ink underline decoration-accent underline-offset-4 transition-colors hover:text-accent ${FOCUS}">${words}</a>`,
+  );
 const CHIP = `min-h-9 rounded-full border border-muted/30 px-3 transition-colors hover:border-accent hover:text-accent ${FOCUS}`;
 
 // Images de l'avatar (1x, 2x). Au build, Vite réécrit ces chemins dans index.html.
@@ -159,7 +166,7 @@ export function renderContact({ contact, profile, avatars = AVATARS }) {
             <input type="hidden" name="_subject" value="${escape(first.subject)}" data-contact-subject>
 
             <div class="flex flex-col gap-6 border-t border-muted/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p id="contact-privacy" class="max-w-md text-sm leading-relaxed text-muted">${escape(contact.privacy)}</p>
+              <p id="contact-privacy" class="max-w-md text-sm leading-relaxed text-muted">${linkLegal(contact.privacy)}</p>
               <div class="flex flex-col items-start gap-2 sm:items-end">
                 <button type="submit" data-contact-submit class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-accent px-6 font-semibold text-surface transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                   <span data-contact-submit-label>Envoyer le pigeon</span>

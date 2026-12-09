@@ -296,7 +296,7 @@ collections:
           - { name: response, label: Délai de réponse, widget: string }
           - { name: endpoint, label: Adresse Formspree, widget: string, required: false, hint: 'Adresse du formulaire Formspree. À ne changer qu''en changeant de formulaire.', pattern: ['^https://', 'Adresse complète, qui commence par https://'] }
           - { name: email, label: E-mail de secours, widget: string, required: false, hint: 'Laisser vide : il apparaîtrait en clair sur le site.' }
-          - { name: privacy, label: Mention de confidentialité, widget: text }
+          - { name: privacy, label: Mention de confidentialité, widget: text, hint: 'Les mots « mentions légales » deviennent un lien vers la page du même nom.' }
           - { name: maxLength, label: Longueur maximale du message, widget: number, value_type: int, min: 200, max: 10000 }
           - name: quests
             label: Quêtes (types de message)
