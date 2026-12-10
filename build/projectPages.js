@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { SITE_URL, pageUrl, renderPage, sortProjects } from '../src/js/render/projectPage.js';
 import { readProjectData } from './projectData.js';
 import { renderLlmsTxt } from './llmsTxt.js';
+import { renderSecurityTxt } from './securityTxt.js';
 
 const TEMPLATE = 'projet.html';
 
@@ -61,7 +62,7 @@ export default function projectPages() {
       });
     },
 
-    // Build : une page par projet à partir du gabarit compilé, puis le plan du site et llms.txt.
+    // Build : une page par projet à partir du gabarit compilé, puis le plan du site, llms.txt et security.txt.
     closeBundle() {
       if (config.command !== 'build') return;
       const outDir = resolve(config.root, config.build.outDir);
@@ -79,6 +80,8 @@ export default function projectPages() {
         resolve(outDir, 'llms.txt'),
         renderLlmsTxt({ seo, profile: readJson(config.root, 'profile'), contact: readJson(config.root, 'contact'), projects, base: config.base }),
       );
+      mkdirSync(resolve(outDir, '.well-known'), { recursive: true });
+      writeFileSync(resolve(outDir, '.well-known', 'security.txt'), renderSecurityTxt({ base: config.base }));
     },
   };
 }
