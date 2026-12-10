@@ -42,10 +42,18 @@ jobs:
       - name: Préparer Pages
         uses: actions/configure-pages@v5
 
-      - name: Envoyer le dossier dist/
-        uses: actions/upload-pages-artifact@v4
+      # On ne passe pas par actions/upload-pages-artifact : il retire tout fichier ou dossier qui commence
+      # par un point, donc .well-known/security.txt. Ces deux étapes font la même chose, sans ce filtre.
+      - name: Archiver le dossier dist/ (dossiers cachés compris)
+        run: tar --dereference --hard-dereference --directory dist -cvf "$RUNNER_TEMP/artifact.tar" .
+
+      - name: Envoyer l'archive
+        uses: actions/upload-artifact@v4
         with:
-          path: dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     name: Publier
