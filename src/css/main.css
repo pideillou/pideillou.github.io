@@ -38,7 +38,6 @@
   --color-crawl: #ffe81f; /* générique : texte qui défile */
   --color-crawl-intro: #4bd5ee; /* générique : phrase d'introduction */
 
-  --text-2xs: 0.625rem; /* raccourcis clavier, étiquettes d'inspection */
 
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: var(--font-mono);

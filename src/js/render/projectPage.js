@@ -55,6 +55,8 @@ const anchor = (label) =>
 const EYEBROW = 'flex items-center gap-4 font-mono text-xs font-semibold tracking-widest text-accent uppercase';
 const EYEBROW_LINE = '<span class="h-px w-8 bg-accent" aria-hidden="true"></span>';
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+// Petits liens du pied de page : 24 px de haut au minimum (WCAG 2.2 AA), 44 px au doigt.
+const SMALL_LINK = `inline-flex min-h-6 items-center rounded underline decoration-accent underline-offset-4 hover:text-ink pointer-coarse:min-h-11 ${FOCUS}`;
 
 /**
  * Projets triés du plus récent au plus ancien, avec leur libellé de catégorie.
@@ -95,7 +97,7 @@ function renderSection(section, index, isLast, project) {
     ? `<ol class="mt-8 grid gap-px overflow-hidden rounded-lg border border-muted/30 bg-muted/30 sm:grid-cols-2 lg:grid-cols-4">${section.steps
         .map(
           (step, i) =>
-            `<li class="bg-surface p-6"><span class="font-mono text-2xs font-semibold text-accent">${pad(i + 1)}</span><h3 class="mt-2 font-semibold text-ink">${escape(step.title)}</h3>${
+            `<li class="bg-surface p-6"><span class="font-mono text-xs font-semibold text-accent">${pad(i + 1)}</span><h3 class="mt-2 font-semibold text-ink">${escape(step.title)}</h3>${
               step.text ? `<p class="mt-2 text-sm leading-relaxed text-muted">${escape(step.text)}</p>` : ''
             }</li>`,
         )
@@ -174,7 +176,7 @@ export function renderBody(project, projects, base) {
             ${meta
               .map(
                 ([term, value]) =>
-                  `<div><dt class="font-mono text-2xs tracking-widest text-muted uppercase">${term}</dt><dd class="mt-2 text-sm font-semibold uppercase">${escape(value)}</dd></div>`,
+                  `<div><dt class="font-mono text-xs tracking-widest text-muted uppercase">${term}</dt><dd class="mt-2 text-sm font-semibold uppercase">${escape(value)}</dd></div>`,
               )
               .join('\n            ')}
           </dl>
@@ -196,17 +198,17 @@ ${
 }
       <figure data-hero class="relative aspect-16/10 overflow-hidden rounded-lg border border-muted/30 bg-ink/5 md:aspect-2/1">
         ${renderCover(project, base)}
-        <figcaption class="absolute bottom-4 left-4 rounded bg-surface/90 px-3 py-2 font-mono text-2xs font-semibold tracking-widest text-accent uppercase">01 / ${escape(caption)}</figcaption>
+        <figcaption class="absolute bottom-4 left-4 rounded bg-surface/90 px-3 py-2 font-mono text-xs font-semibold tracking-widest text-accent uppercase">01 / ${escape(caption)}</figcaption>
       </figure>
 
       <div data-enter class="grid gap-12 py-20 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20">
         <nav data-toc aria-labelledby="sommaire-title" class="lg:sticky lg:top-8 lg:self-start">
-          <h2 id="sommaire-title" class="border-t border-muted/30 pt-4 font-mono text-2xs font-normal tracking-widest text-muted uppercase">Sommaire</h2>
+          <h2 id="sommaire-title" class="border-t border-muted/30 pt-4 font-mono text-xs font-normal tracking-widest text-muted uppercase">Sommaire</h2>
           <ol class="mt-2">
             ${sections
               .map(
                 (section, i) =>
-                  `<li><a href="#${anchor(section.label)}" class="group flex min-h-11 items-center gap-4 border-b border-muted/20 text-sm text-muted transition-colors hover:text-ink aria-[current=location]:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-2xs group-aria-[current=location]:text-accent" aria-hidden="true">${pad(i + 1)}</span>${escape(section.label)}</a></li>`,
+                  `<li><a href="#${anchor(section.label)}" class="group flex min-h-11 items-center gap-4 border-b border-muted/20 text-sm text-muted transition-colors hover:text-ink aria-[current=location]:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"><span class="font-mono text-xs group-aria-[current=location]:text-accent" aria-hidden="true">${pad(i + 1)}</span>${escape(section.label)}</a></li>`,
               )
               .join('\n            ')}
           </ol>
@@ -224,8 +226,8 @@ ${
   </main>
 
   <footer class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-10 font-mono text-xs text-muted md:px-8">
-    <a href="${base}" data-transition="back" class="rounded underline decoration-accent underline-offset-4 hover:text-ink ${FOCUS}">Retour à l’accueil</a>
-    <a href="${base}mentions-legales/" class="rounded underline decoration-accent underline-offset-4 hover:text-ink ${FOCUS}">Mentions légales</a>
+    <a href="${base}" data-transition="back" class="${SMALL_LINK}">Retour à l’accueil</a>
+    <a href="${base}mentions-legales/" class="${SMALL_LINK}">Mentions légales</a>
   </footer>
 `;
 }

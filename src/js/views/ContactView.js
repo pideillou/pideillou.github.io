@@ -8,8 +8,8 @@ const CODE_CLASSES = {
   locked: 'flex items-center gap-2 rounded-full border border-dashed border-muted/60 px-3 py-1 font-mono text-xs text-muted',
 };
 const STICKER_CLASSES = {
-  verified: 'rotate-2 rounded border border-accent bg-surface px-2 py-1 font-mono text-2xs text-accent uppercase',
-  locked: '-rotate-2 rounded border border-dashed border-muted/60 px-2 py-1 font-mono text-2xs text-muted uppercase line-through',
+  verified: 'rotate-2 rounded border border-accent bg-surface px-2 py-1 font-mono text-xs text-accent uppercase',
+  locked: '-rotate-2 rounded border border-dashed border-muted/60 px-2 py-1 font-mono text-xs text-muted uppercase line-through',
 };
 const FLIGHT_CLASSES = 'pointer-events-none fixed top-(--fly-y) left-(--fly-x) z-50 flex flex-col items-center text-accent';
 

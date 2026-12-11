@@ -9,7 +9,7 @@ import { visibleCv } from '../utils/profile.js';
 const TAB_CLASSES =
   'group flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left font-mono text-sm text-muted transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-selected:bg-accent/10 aria-selected:text-ink';
 // Case encore vide : elle dit quoi écrire.
-const TODO = '<span class="shrink-0 rounded-full border border-dashed border-muted/60 px-2 py-0.5 font-mono text-2xs text-muted uppercase">À compléter</span>';
+const TODO = '<span class="shrink-0 rounded-full border border-dashed border-muted/60 px-2 py-0.5 font-mono text-xs text-muted uppercase">À compléter</span>';
 
 function renderItem({ title, text, todo }) {
   return `
@@ -34,7 +34,7 @@ export function renderProfile({ profile }) {
   const tabs = menu
     .map(
       ({ id, label }, i) =>
-        `<button type="button" data-tab="${escape(id)}" class="${TAB_CLASSES}"><span class="text-accent opacity-0 group-aria-selected:opacity-100" aria-hidden="true">▶</span><span class="flex-1">${escape(label)}</span><span class="text-2xs text-muted" aria-hidden="true">${pad(i + 1)}</span></button>`,
+        `<button type="button" data-tab="${escape(id)}" class="${TAB_CLASSES}"><span class="text-accent opacity-0 group-aria-selected:opacity-100" aria-hidden="true">▶</span><span class="flex-1">${escape(label)}</span><span class="text-xs text-muted" aria-hidden="true">${pad(i + 1)}</span></button>`,
     )
     .join('\n            ');
 

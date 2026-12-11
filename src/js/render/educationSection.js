@@ -24,7 +24,7 @@ const ICONS = {
 };
 
 // Repère du niveau en cours, comme sur la carte d'un jeu.
-const HERE = '<span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-full bg-ink px-2 py-0.5 font-mono text-2xs font-semibold whitespace-nowrap text-surface motion-safe:animate-hop">Ici ▼</span>';
+const HERE = '<span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-full bg-ink px-2 py-0.5 font-mono text-xs font-semibold whitespace-nowrap text-surface motion-safe:animate-hop">Ici ▼</span>';
 
 // Pastilles de la carte, selon l'état du niveau.
 const NODES = {
@@ -39,7 +39,7 @@ const CARDS = {
   current: 'border-accent bg-accent/5',
   next: 'border-dashed border-muted/50',
 };
-const CHIP = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-2xs font-semibold tracking-widest uppercase';
+const CHIP = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs font-semibold tracking-widest uppercase';
 const STATUSES = {
   done: `<span class="${CHIP} border-muted/40 text-muted"><span aria-hidden="true">✓</span>Validé</span>`,
   current: `<span class="${CHIP} border-accent text-accent"><span class="size-1.5 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true"></span>En cours</span>`,
