@@ -20,7 +20,8 @@ const VALID =
   'pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 scale-75 font-mono text-xs text-online opacity-0 data-on:scale-100 data-on:opacity-100 motion-safe:transition';
 const ERROR = 'mt-2 flex gap-2 text-sm text-accent';
 const FOOTER_TITLE = 'font-mono text-xs font-normal tracking-widest text-muted uppercase';
-const FOOTER_LINK = `rounded text-muted transition-colors hover:text-ink ${FOCUS}`;
+// Liens du pied de page : 24 px de haut au minimum (WCAG 2.2 AA), 44 px au doigt.
+const FOOTER_LINK = `inline-flex min-h-6 items-center gap-1 rounded text-muted transition-colors hover:text-ink pointer-coarse:min-h-11 ${FOCUS}`;
 // Mention de confidentialité : les mots « mentions légales », où qu'ils soient dans la phrase saisie
 // dans /admin/, deviennent un lien vers la page. Le brouillon du formulaire survit à l'aller-retour.
 const linkLegal = (text) =>
@@ -61,7 +62,7 @@ function renderQuest(quest, index) {
   return `
             <label class="group relative flex cursor-pointer flex-col gap-1 rounded-xl border border-muted/30 p-4 transition-colors hover:border-accent has-checked:border-accent has-checked:bg-accent/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
               <input type="radio" name="quest" value="${escape(quest.id)}" data-contact-field="quest" class="sr-only"${index === 0 ? ' checked' : ''}>
-              <span class="font-mono text-2xs tracking-widest text-support uppercase group-has-checked:text-accent">${escape(quest.tag)}</span>
+              <span class="font-mono text-xs tracking-widest text-support uppercase group-has-checked:text-accent">${escape(quest.tag)}</span>
               <span class="font-display text-xl leading-tight text-ink">${escape(quest.label)}</span>
               <span class="absolute top-3 right-3 text-accent opacity-0 group-has-checked:opacity-100" aria-hidden="true">◆</span>
             </label>`;
@@ -172,7 +173,7 @@ export function renderContact({ contact, profile, avatars = AVATARS }) {
                   <span data-contact-submit-label>Envoyer le pigeon</span>
                   ${pigeon('w-7 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5')}
                 </button>
-                <p class="hidden font-mono text-xs text-muted pointer-fine:block">ou <kbd class="rounded border border-muted/40 px-1 text-2xs">Ctrl</kbd> + <kbd class="rounded border border-muted/40 px-1 text-2xs">Entrée</kbd></p>
+                <p class="hidden font-mono text-xs text-muted pointer-fine:block">ou <kbd class="rounded border border-muted/40 px-1 text-xs">Ctrl</kbd> + <kbd class="rounded border border-muted/40 px-1 text-xs">Entrée</kbd></p>
               </div>
             </div>
             <p data-contact-status role="status" class="-mt-6 text-sm text-muted empty:hidden"></p>
@@ -194,8 +195,8 @@ export function renderContact({ contact, profile, avatars = AVATARS }) {
             <div data-contact-envelope class="relative mt-4 overflow-hidden rounded-lg border border-muted/30 bg-ink/5 p-6">
               <svg class="absolute inset-x-0 top-0 h-20 w-full text-muted/30" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 0L50 19L100 0" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>
               <div class="relative flex items-start justify-between">
-                <p class="flex size-18 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-dashed border-support font-mono text-2xs leading-tight text-support"><span>LIMOGES</span><span data-contact-date>87000</span></p>
-                <p class="flex w-18 flex-col items-center gap-1 border-2 border-dotted border-accent bg-surface p-2">${pigeon('w-12 text-accent')}<span class="font-mono text-2xs text-accent">MMI · 87</span></p>
+                <p class="flex size-18 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-dashed border-support font-mono text-xs leading-tight text-support"><span>LIMOGES</span><span data-contact-date>87000</span></p>
+                <p class="flex w-18 flex-col items-center gap-1 border-2 border-dotted border-accent bg-surface p-2">${pigeon('w-12 text-accent')}<span class="font-mono text-xs text-accent">MMI · 87</span></p>
               </div>
               <dl class="relative mt-8 grid gap-3 font-mono text-xs">
                 <div class="flex gap-3"><dt class="w-12 shrink-0 text-muted">À</dt><dd class="text-ink">${escape(profile.name)}, ${escape(profile.city.split(',')[0])}</dd></div>
@@ -304,14 +305,14 @@ export function renderFooter({ contact, profile, avatars = AVATARS }) {
 
         <nav aria-labelledby="footer-nav-title">
           <h2 id="footer-nav-title" class="${FOOTER_TITLE}">Niveaux</h2>
-          <ul class="mt-4 grid gap-2 text-sm">${sections
+          <ul class="mt-4 grid gap-2 text-sm pointer-coarse:gap-0">${sections
             .map(([id, label], i) => `<li><a href="#${id}" class="${FOOTER_LINK}"><span class="font-mono text-xs text-accent" aria-hidden="true">${pad(i + 1)}</span> ${label}</a></li>`)
             .join('')}</ul>
         </nav>
 
         <div>
           <h2 class="${FOOTER_TITLE}">Me retrouver</h2>
-          <ul class="mt-4 grid gap-2 text-sm">${links.join('')}</ul>
+          <ul class="mt-4 grid gap-2 text-sm pointer-coarse:gap-0">${links.join('')}</ul>
         </div>
 
 ${

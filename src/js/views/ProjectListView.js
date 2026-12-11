@@ -93,7 +93,7 @@ export default class ProjectListView {
         button.className = FILTER_CLASSES;
         button.dataset[key] = id;
         const number = document.createElement('span');
-        number.className = 'text-2xs';
+        number.className = 'text-xs';
         number.textContent = String(count);
         const hint = document.createElement('span');
         hint.className = 'sr-only';

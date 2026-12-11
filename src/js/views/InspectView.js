@@ -4,7 +4,7 @@ const GRID_INNER_CLASSES = 'mx-auto grid h-full max-w-6xl grid-cols-12 gap-6 px-
 const COLUMN_CLASSES = 'border-x border-accent/30 bg-accent/5';
 const BOX_CLASSES = 'pointer-events-none fixed z-40 hidden border border-accent bg-accent/10';
 const LABEL_CLASSES =
-  'pointer-events-none fixed z-40 hidden rounded-sm bg-accent px-1.5 py-0.5 font-mono text-2xs whitespace-nowrap text-surface';
+  'pointer-events-none fixed z-40 hidden rounded-sm bg-accent px-1.5 py-0.5 font-mono text-xs whitespace-nowrap text-surface';
 const COLUMNS = 12;
 
 /**
